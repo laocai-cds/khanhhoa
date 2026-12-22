@@ -2051,7 +2051,7 @@ function openReportDialog(){
   const years=[...new Set([cy,MONTH_Y0,...Object.keys(monthly).map(k=>+k.slice(0,4)),...Object.keys(msnap).map(k=>+k.slice(0,4))])].filter(y=>y<=cy).sort((a,b)=>b-a);
   d=document.createElement('div');d.id='rptDlg';d.className='rptdlg';
   d.innerHTML='<div class="rptbox" role="dialog" aria-label="Tạo báo cáo"><h3>Tạo báo cáo</h3><label class="f" for="rptYear">Năm</label><select class="input" id="rptYear">'+years.map(y=>'<option value="'+y+'"'+(y===+dk.slice(0,4)?' selected':'')+'>Năm '+y+'</option>').join('')+'</select><label class="f" for="rptMonth" style="margin-top:10px;display:block">Kỳ báo cáo</label><select class="input" id="rptMonth"></select><div class="rptact"><button class="btn solid" data-f="pdf" type="button">In / Lưu PDF</button><button class="btn" data-f="doc" type="button">Tải Word (.doc)</button><button class="btn" data-f="xls" type="button">Tải Excel (.xls)</button></div><button class="btn rptclose" type="button">Đóng</button></div>';
-  document.body.appendChild(d);
+  document.body.appendChild(d);if(window.tkAddBtn)tkAddBtn(d);
   const fill=y=>{let h='';for(let m=12;m>=1;m--){const k=y+'-'+String(m).padStart(2,'0');if(k>ck)continue;const has=k===ck||msnap[k]||monthly[k];h+='<option value="'+k+'"'+(k===dk?' selected':'')+'>Tháng '+m+'/'+y+(k===ck?' (hiện tại)':has?'':' · chưa có số liệu')+'</option>'}h+='<option value="'+y+'">Cả năm '+y+' (tổng hợp các tháng)</option>';$('#rptMonth').innerHTML=h};
   fill(+dk.slice(0,4));$('#rptYear').onchange=e=>fill(+e.target.value);
   d.onclick=e=>{if(e.target===d||e.target.classList.contains('rptclose'))d.remove()};
@@ -4336,5 +4336,6 @@ html body .scenic .scenic-title .l2{font-size:2.9cqw;margin:0 0 0 .4em}
 @media(max-width:760px){html body .scenic .scenic-title{left:8px;bottom:3px}html body .scenic .scenic-title .l1{font-size:18px}html body .scenic .scenic-title .l2{font-size:12px}}
 </style>
 <style id="brand-wrap-mobile">@media(max-width:600px){html body .bar .brand{min-width:0!important;flex:1 1 0!important}html body .bar .brand>*{min-width:0}html body .bar .brand b{white-space:normal!important;font-size:1rem!important;line-height:1.3!important;overflow:visible!important;text-wrap:balance}}</style>
+<script src="tong-ket.js?v=20261222d"></script>
 </body>
 </html>
