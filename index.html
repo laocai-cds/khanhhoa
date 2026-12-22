@@ -1538,10 +1538,14 @@ function monthlySeries(year){/* mỗi sheet tháng là số đã nộp của ri�
     const c=monthly[k].cum;out.push({m,k,has:true,cum:c,v:c})}
   return out}
 let selMonth=null,selYear=null;
+/* đổi tháng/năm: giữ nguyên vị trí đang xem, không để trang bị nhảy khi nội dung phía trên đổi chiều cao */
+function keepPlace(fn){const at=()=>{const e=$('#monthChart');return e&&e.offsetParent?e.getBoundingClientRect().top:null};
+  const y=at();fn();if(y==null)return;let stop=false;const off=()=>{stop=true};const ev=['wheel','touchstart','mousedown','keydown'];ev.forEach(n=>addEventListener(n,off,{passive:true,once:true}));
+  const fix=()=>{const t=at();if(!stop&&t!=null&&Math.abs(t-y)>1)window.scrollBy({top:t-y,behavior:'instant'})};fix();requestAnimationFrame(fix);[150,450].forEach(d=>setTimeout(fix,d));setTimeout(()=>ev.forEach(n=>removeEventListener(n,off)),500)}
 function pickMonth(m){selMonth=m;const k=selYear+'-'+String(m).padStart(2,'0');
-  const go=()=>{viewKey=k===curKey()?null:k;applyView();render()};
+  const go=()=>keepPlace(()=>{viewKey=k===curKey()?null:k;applyView();render()});
   if(k===curKey()||msnap[k])return go();
-  loadMonthTab(k).then(ok=>{if(ok)go();else{viewKey=null;applyView();render();toast('Chưa có sheet “'+monthTab(k)+'” hoặc chưa có số liệu tháng '+m+'/'+selYear+'.')}})}
+  loadMonthTab(k).then(ok=>{if(ok)go();else{keepPlace(()=>{viewKey=null;applyView();render()});toast('Chưa có sheet “'+monthTab(k)+'” hoặc chưa có số liệu tháng '+m+'/'+selYear+'.')}})}
 function renderMonthly(){
   const el=$('#monthChart');if(!el)return;
   const now=new Date(),ck=mkey(now);
@@ -1552,7 +1556,7 @@ function renderMonthly(){
   const sel=S.find(x=>x.m===selMonth)||S[0];
   const isCur=sel.k===ck;
   $('#monthYear').innerHTML=`<select id="monthYearSel" aria-label="Chọn năm">${years.map(v=>`<option value="${v}"${v===y?' selected':''}>Năm ${v}</option>`).join('')}</select><select id="monthSel" aria-label="Chọn tháng">${S.map(x=>`<option value="${x.m}"${x.m===selMonth?' selected':''}>Tháng ${x.m}</option>`).join('')}</select>`;
-  $('#monthYearSel').onchange=e=>{selYear=+e.target.value;selMonth=null;viewKey=null;applyView();render()};
+  $('#monthYearSel').onchange=e=>{selYear=+e.target.value;selMonth=null;viewKey=null;keepPlace(()=>{applyView();render()})};
   $('#monthSel').onchange=e=>pickMonth(+e.target.value);
   const mx=Math.max(1,...S.map(x=>x.v));
   el.innerHTML=S.map(x=>`<button type="button" class="mcol${x.m===selMonth?' sel':''}${x.k===ck?' cur':''}${x.has?'':' none'}" data-m="${x.m}" title="Tháng ${x.m}: ${x.has?money(x.v):'chưa có số liệu'}"><em>${x.has?mshort(x.v):''}</em><i style="height:${x.has?Math.max(3,x.v/mx*118):3}px"></i></button>`).join('');
