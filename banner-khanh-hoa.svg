@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3548 1120" width="3548" height="1120" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f72c0"/><stop offset=".55" stop-color="#1e56a0"/><stop offset="1" stop-color="#0f3463"/></linearGradient>
+<radialGradient id="r" cx=".2" cy=".1" r=".8"><stop offset="0" stop-color="#bcd9ff" stop-opacity=".55"/><stop offset="1" stop-color="#bcd9ff" stop-opacity="0"/></radialGradient></defs>
+<rect width="3548" height="1120" fill="url(#g)"/><rect width="3548" height="1120" fill="url(#r)"/>
+<g fill="none" stroke="#ffe9a8" stroke-opacity=".35" stroke-width="6"><path d="M0 900 Q 900 700 1800 850 T 3548 760"/><path d="M0 980 Q 900 800 1800 940 T 3548 860"/></g>
+<text x="1774" y="560" text-anchor="middle" font-family="Noto Serif,Georgia,serif" font-weight="700" font-size="300" fill="#fff0bd">Khánh Hòa</text>
+</svg>
