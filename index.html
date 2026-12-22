@@ -1997,7 +1997,7 @@ tr{page-break-inside:avoid}
 .ft{display:flex;justify-content:space-between;margin-top:26px;page-break-inside:avoid}
 .ft .nn{font-size:13px}.ft .nn u{font-size:15px}.ft .sg{width:40%;text-align:center;font-weight:700}
 </style></head><body>
-<div class="top"><div class="l">ĐẢNG BỘ XÃ KHÁNH HÒA<br>*</div><div class="r"><b>ĐẢNG CỘNG SẢN VIỆT NAM</b><i>Khánh Hòa, ${dateStr}</i></div></div>
+<table class="lay" border="0" cellspacing="0" cellpadding="0" width="100%" style="width:100%;border:none;border-collapse:collapse"><tr><td width="42%" style="border:none;background:none;padding:0;vertical-align:top;text-align:center;font-weight:700;font-size:13px">ĐẢNG BỘ XÃ KHÁNH HÒA<br>*</td><td width="58%" style="border:none;background:none;padding:0;vertical-align:top;text-align:center"><b style="font-size:15px"><u>ĐẢNG CỘNG SẢN VIỆT NAM</u></b><br><br><i style="font-size:14px">Khánh Hòa, ${dateStr}</i></td></tr></table>
 <div class="tt"><h1>BÁO CÁO</h1><h2>tình hình thu nộp đảng phí trên môi trường điện tử</h2><div>-----</div><div class="src">Nguồn số liệu: bảng theo dõi thu nộp đảng phí trên môi trường điện tử, ${U.length} đơn vị trực thuộc (kỳ báo cáo: tháng ${m}/${y})</div></div>
 <h3>I. Tình hình chung</h3>
 <p>Theo số liệu thu nộp đảng phí trên môi trường điện tử, Đảng bộ xã Khánh Hòa có ${U.length} đảng bộ, chi bộ trực thuộc với tổng số ${fm(T.members)} đảng viên; số đảng viên thuộc diện phải nộp đảng phí (đã trừ miễn giảm, chuyển sinh hoạt tạm thời) là ${fm(T.due)} đồng chí.</p>
@@ -2017,7 +2017,7 @@ ${low.length?`<p><b>Cần đôn đốc:</b> ${low.length} đơn vị có tỷ l�
 <h3>IV. Đề xuất, kiến nghị</h3>
 <p>Đề nghị các đảng bộ, chi bộ trực thuộc khẩn trương rà soát, hướng dẫn ${fm(T.noRecord)} đảng viên chưa có hồ sơ kê khai, duyệt ${fm(T.pending)} hồ sơ đang chờ và đôn đốc đảng viên nộp đảng phí trên môi trường điện tử ngay trong tháng ${m}/${y}.</p>
 ${zero.length?`<p>Đối với ${zero.length} đơn vị chưa có đảng viên nộp đảng phí, đề nghị bí thư cấp ủy trực tiếp chỉ đạo, báo cáo kết quả về Đảng ủy xã.</p>`:''}
-<div class="ft"><div class="nn"><u>Nơi nhận:</u><br>- Thường trực Đảng ủy xã (b/c);<br>- Các đảng bộ, chi bộ trực thuộc;<br>- Lưu.</div><div class="sg">NGƯỜI LẬP BÁO CÁO</div></div>
+<table class="lay" border="0" cellspacing="0" cellpadding="0" width="100%" style="width:100%;border:none;border-collapse:collapse;margin-top:26px;page-break-inside:avoid"><tr><td width="60%" style="border:none;background:none;padding:0;vertical-align:top;text-align:left;font-size:13px"><u>Nơi nhận:</u><br>- Thường trực Đảng ủy xã (b/c);<br>- Các đảng bộ, chi bộ trực thuộc;<br>- Lưu.</td><td width="40%" style="border:none;background:none;padding:0;vertical-align:top;text-align:center;font-weight:700">NGƯỜI LẬP BÁO CÁO</td></tr></table>
 </body></html>`}
 function downloadFile(name,type,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿',data],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 function reportYearHTML(y){/* báo cáo cả năm: tổng hợp các tháng + kết quả theo đơn vị */
@@ -2039,12 +2039,12 @@ function reportYearHTML(y){/* báo cáo cả năm: tổng hợp các tháng + k�
   const t2=UL.map((o,i)=>'<tr>'+td(i+1)+'<td>'+esc(o.name)+'</td>'+td(o.done+'/'+o.months)+'<td class="n">'+fm(o.paid)+'</td></tr>').join('');
   const css='@page{size:A4;margin:18mm 16mm}body{font:14px/1.5 "Noto Serif","Times New Roman",Times,serif;color:#1a1a1a;background:#fff;margin:0 auto;padding:22px 30px;max-width:780px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.top .l{flex:1;text-align:center;font-weight:700;font-size:13px}.top .r{flex:1.1;text-align:center}.top .r b{display:inline-block;font-size:16px;padding-bottom:4px;border-bottom:1px solid #333}.top .r i{display:block;margin-top:10px;font-size:14px}.tt{text-align:center;margin:26px 0 8px}.tt h1{font-size:18px;margin:0}.tt h2{font-size:15px;margin:2px 0}.tt .src{font-style:italic;color:#555;font-size:12.5px;margin-top:6px}h3{color:#196c3c;font-size:15px;text-transform:uppercase;margin:20px 0 6px}p{margin:0 0 8px;text-align:justify;text-indent:28px}.cap{font-weight:700;margin:12px 0 4px;font-size:13.5px;text-indent:0;break-after:avoid;page-break-after:avoid}table{border-collapse:collapse;width:100%;font-size:12.5px;margin-bottom:10px}th{background:#196c3c;color:#fff;padding:5px 6px;border:1px solid #8fcaa8;text-align:center}td{border:1px solid #c3dccf;padding:3px 7px}tr:nth-child(even) td{background:#effaf2}td.c{text-align:center}td.n{text-align:right}tr{page-break-inside:avoid}.ft{display:flex;justify-content:space-between;margin-top:26px;page-break-inside:avoid}.ft .nn{font-size:13px}.ft .nn u{font-size:15px}.ft .sg{width:40%;text-align:center;font-weight:700}';
   return '<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Báo cáo thu nộp đảng phí năm '+y+'</title><style>'+css+'</style></head><body>'+
-  '<div class="top"><div class="l">ĐẢNG BỘ XÃ KHÁNH HÒA<br>*</div><div class="r"><b>ĐẢNG CỘNG SẢN VIỆT NAM</b><i>Khánh Hòa, '+dateStr+'</i></div></div>'+
+  '<table class="lay" border="0" cellspacing="0" cellpadding="0" width="100%" style="width:100%;border:none;border-collapse:collapse"><tr><td width="42%" style="border:none;background:none;padding:0;vertical-align:top;text-align:center;font-weight:700;font-size:13px">ĐẢNG BỘ XÃ KHÁNH HÒA<br>*</td><td width="58%" style="border:none;background:none;padding:0;vertical-align:top;text-align:center"><b style="font-size:15px"><u>ĐẢNG CỘNG SẢN VIỆT NAM</u></b><br><br><i style="font-size:14px">Khánh Hòa, '+dateStr+'</i></td></tr></table>'+
   '<div class="tt"><h1>BÁO CÁO</h1><h2>tình hình thu nộp đảng phí năm '+y+'</h2><div>-----</div><div class="src">Nguồn số liệu: bảng theo dõi thu nộp đảng phí trên môi trường điện tử (kỳ báo cáo: năm '+y+(last?', từ tháng 1 đến hết tháng '+last:'')+')</div></div>'+
   '<h3>I. Tình hình chung</h3><p>'+(H.length?'Năm '+y+', Đảng bộ xã Khánh Hòa đã ghi nhận số liệu thu nộp đảng phí của '+H.length+' tháng; tổng số tiền đảng phí đã nộp từ đầu năm đến hết tháng '+last+' là '+fm(cum)+' đồng'+(best&&H.length>1?', trong đó tháng '+best.m+' thu cao nhất với '+fm(best.money)+' đồng':'')+'.':'Năm '+y+' chưa có số liệu thu nộp đảng phí.')+'</p>'+
   '<div class="cap">Bảng 1. Thu nộp đảng phí theo tháng năm '+y+'</div><table><thead><tr><th>Tháng</th><th>ĐV phải nộp</th><th>ĐV đã nộp</th><th>Tỷ lệ</th><th>Đã nộp trong kỳ (đ)</th><th>Lũy kế (đ)</th></tr></thead><tbody>'+t1+'<tr><td class="c"><b>Cả năm</b></td><td colspan="3"></td><td class="n"><b>'+fm(cum)+'</b></td><td></td></tr></tbody></table>'+
   (UL.length?'<h3>II. Kết quả theo đơn vị</h3><p>Tổng hợp '+UL.length+' đảng bộ, chi bộ trực thuộc theo tổng số tiền đảng phí đã nộp trong năm; cột “Tháng hoàn thành” là số tháng đơn vị có 100% đảng viên phải nộp đã nộp trên số tháng có số liệu.</p><div class="cap">Bảng 2. Kết quả thu nộp theo đơn vị năm '+y+'</div><table><thead><tr><th style="width:40px">TT</th><th>Đơn vị</th><th>Tháng hoàn thành</th><th>Tiền đã nộp (đ)</th></tr></thead><tbody>'+t2+'</tbody></table>':'')+
-  '<div class="ft"><div class="nn"><u>Nơi nhận:</u><br>- Thường trực Đảng ủy xã (b/c);<br>- Các đảng bộ, chi bộ trực thuộc;<br>- Lưu.</div><div class="sg">NGƯỜI LẬP BÁO CÁO</div></div></body></html>'}
+  '<table class="lay" border="0" cellspacing="0" cellpadding="0" width="100%" style="width:100%;border:none;border-collapse:collapse;margin-top:26px;page-break-inside:avoid"><tr><td width="60%" style="border:none;background:none;padding:0;vertical-align:top;text-align:left;font-size:13px"><u>Nơi nhận:</u><br>- Thường trực Đảng ủy xã (b/c);<br>- Các đảng bộ, chi bộ trực thuộc;<br>- Lưu.</td><td width="40%" style="border:none;background:none;padding:0;vertical-align:top;text-align:center;font-weight:700">NGƯỜI LẬP BÁO CÁO</td></tr></table></body></html>'}
 function openReportDialog(){
   let d=$('#rptDlg');if(d)d.remove();
   const ck=curKey(),cy=+ck.slice(0,4),dk=viewingPast()?viewKey:ck;
@@ -2060,7 +2060,7 @@ function openReportDialog(){
         if(want.length){toast('Đang tải số liệu các tháng năm '+y+'…');await Promise.all(want.map(loadMonthTab))}html=reportYearHTML(y)}
       else{if(k!==ck&&!msnap[k]){toast('Đang tải số liệu tháng '+(+k.slice(5))+'/'+k.slice(0,4)+'…');if(!(await loadMonthTab(k))){toast('Chưa có số liệu tháng '+(+k.slice(5))+'/'+k.slice(0,4)+' (sheet “'+monthTab(k)+'”). Dùng nút API chọn tháng đó để lấy bổ sung.');return}}html=reportHTML(k)}}
     finally{btns.forEach(x=>x.disabled=false)}
-    const base='bao-cao-dang-phi-xuan-quang-'+k;
+    const base='bao-cao-dang-phi-khanh-hoa-'+k;
     if(f==='doc')downloadFile(base+'.doc','application/msword',html);
     else if(f==='xls')downloadFile(base+'.xls','application/vnd.ms-excel',html);
     else{const ov=document.createElement('div');ov.className='rptov';ov.innerHTML='<div class="rx"><span>Xem trước báo cáo</span><span><button type="button" id="rptPrint">In / Lưu PDF</button> <button type="button" id="rptX">Đóng</button></span></div><iframe title="Báo cáo"></iframe>';document.body.appendChild(ov);
@@ -2112,7 +2112,7 @@ let __exj=null;function loadExcelJS(){if(window.ExcelJS)return Promise.resolve()
 function exportCsvFallback(){
   const rows=[['Đơn vị','Tổng đảng viên','Miễn giảm','Phải nộp','Đã nộp (đảng viên)','Chưa duyệt','Chưa có hồ sơ','Tổng kê khai','Tiền đã nộp','Tỷ lệ đảng viên đã nộp'],...units.map(r=>[nm(r),v(r,'members'),v(r,'exempt'),v(r,'due'),v(r,'paidCount'),v(r,'pending'),v(r,'noRecord'),v(r,'declared'),v(r,'paid'),v(r,'progress')])];
   const csv='﻿'+rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='theo-doi-dang-phi-xuan-quang.csv';a.click();URL.revokeObjectURL(a.href)}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='theo-doi-dang-phi-khanh-hoa.csv';a.click();URL.revokeObjectURL(a.href)}
 $('#exportBtn').onclick=async()=>{
   const b=$('#exportBtn'),lab=b.querySelector('span'),old=lab?lab.textContent:'';if(lab)lab.textContent='Đang tạo…';b.disabled=true;
   try{
@@ -2149,7 +2149,7 @@ $('#exportBtn').onclick=async()=>{
     ws.pageSetup.printTitlesRow='5:5';
     const buf=await wb.xlsx.writeBuffer();
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
-    a.download='bao-cao-thu-nop-dang-phi-xuan-quang-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    a.download='bao-cao-thu-nop-dang-phi-khanh-hoa-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   }catch(e){toast('Không tạo được tệp Excel, xuất tạm dạng CSV.');exportCsvFallback()}
   finally{b.disabled=false;if(lab)lab.textContent=old}
 };
@@ -2258,7 +2258,7 @@ $('#syncBtn').onclick=async()=>{
     const before=await baseP;
     let tSent=null,postErr=null;
     // Gửi dữ liệu (không chờ phản hồi để bắt đầu xác nhận): Apps Script mới ghi xong là báo lastSync ngay, trước cả khi định dạng/nhật ký xong.
-    const postP=fetch(url,{method:'POST',mode:'no-cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tab:monthTab(curKey()),headers:(()=>{const w=Math.max(pendingHeaders.length,...pendingRows.map(r=>r.length)),h=[...pendingHeaders];while(h.length<w)h.push('');return h})(),rows:normRows(),token,source:'website-xuan-quang',sentAt:new Date().toISOString()})}).then(()=>{tSent=performance.now()-t0;stage='Đã gửi, đang chờ Google Sheet xác nhận';btnTxt='Đang xác nhận'},e=>{postErr=e});
+    const postP=fetch(url,{method:'POST',mode:'no-cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tab:monthTab(curKey()),headers:(()=>{const w=Math.max(pendingHeaders.length,...pendingRows.map(r=>r.length)),h=[...pendingHeaders];while(h.length<w)h.push('');return h})(),rows:normRows(),token,source:'website-khanh-hoa',sentAt:new Date().toISOString()})}).then(()=>{tSent=performance.now()-t0;stage='Đã gửi, đang chờ Google Sheet xác nhận';btnTxt='Đang xác nhận'},e=>{postErr=e});
     if(before!==null){ // script có hỗ trợ đọc: xác nhận thật bằng thời điểm đồng bộ mới
       stage='Đang ghi vào Google Sheet';
       // Cứ mỗi 1 giây hỏi lại (tối đa 3 lần hỏi cùng lúc), lần nào thấy lastSync đổi trước thì dùng. Chạy song song với lúc gửi.
@@ -2448,7 +2448,7 @@ async function syncTable(silent){
   const stamp='Lúc '+new Date().toLocaleString('vi-VN',{hour12:false});
   try{
     const m=tableMatrix(stamp);
-    await fetch(ep,{method:'POST',mode:'no-cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tab:TABLE_TAB,headers:m.headers,rows:m.rows,token:($('#syncToken')&&$('#syncToken').value.trim())||'',idToken:AUTH.t(),source:'website-xuan-quang-bang',sentAt:new Date().toISOString()})});
+    await fetch(ep,{method:'POST',mode:'no-cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tab:TABLE_TAB,headers:m.headers,rows:m.rows,token:($('#syncToken')&&$('#syncToken').value.trim())||'',idToken:AUTH.t(),source:'website-khanh-hoa-bang',sentAt:new Date().toISOString()})});
     for(let i=0;i<6;i++){await new Promise(r=>setTimeout(r,2500));
       try{const d=await jsonp(ep+'?action=read&tab='+encodeURIComponent(TABLE_TAB),8000);
         if(d&&d.ok&&d.rows&&d.rows.length&&String(d.rows[0][d.rows[0].length-1])===stamp){loadLog();if(!silent)toast(`Đã đồng bộ bảng ${m.rows.length} đơn vị lên Google Sheet (tab “${TABLE_TAB}”).`);return true}}catch(_){}}
